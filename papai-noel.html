@@ -246,6 +246,12 @@
   html[data-page] .prod-grid,html[data-page] .ex-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
   html[data-page] .prod-picker,html[data-page] [data-only="both"],html[data-page] .price-row{display:none!important}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3939229412883020');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3939229412883020&ev=PageView&noscript=1" alt="" /></noscript>
 </head>
 <body>
 
@@ -759,6 +765,7 @@
         var code = 'NATAL-' + Math.floor(1000 + Math.random()*9000);
         $('orderCode').textContent = code;
         $('successProduct').textContent = PRODUCTS[current].name;
+        try { fbq('track','InitiateCheckout',{content_name:PRODUCTS[current].name,value:PRODUCTS[current].priceNum,currency:'BRL'}); } catch(e){}
         $('successTo').textContent = recipient.value.trim();
         $('payPrice').textContent = PRODUCTS[current].price;
         var payload = pixPayload(PRODUCTS[current].priceNum, code.replace(/[^A-Za-z0-9]/g, ''));
@@ -814,6 +821,11 @@
     copyText($('pixCode').textContent, this, 'Copiar código Pix');
   });
 
+  ['santaVideoEl','presepioVideoEl'].forEach(function(id){
+    var v = $(id), sent = false;
+    if (v) v.addEventListener('play', function(){ if (sent) return; sent = true; try { fbq('track','ViewContent',{content_name: id === 'santaVideoEl' ? PRODUCTS.santa.name : PRODUCTS.presepio.name}); } catch(e){} });
+  });
+  $('whatsBtn').addEventListener('click', function(){ try { fbq('track','AddPaymentInfo',{content_name:PRODUCTS[current].name,value:PRODUCTS[current].priceNum,currency:'BRL'}); } catch(e){} });
   var PAGE = document.documentElement.getAttribute('data-page');
   if (PAGE === 'jesus') setProduct('presepio', false);
   else if (PAGE === 'noel') setProduct('santa', false);
