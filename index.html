@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Recado do Papai Noel · Vídeo de Natal com o nome de quem você ama</title>
-<meta name="description" content="Vídeo do Papai Noel chamando a criança pelo nome e Mensagem de Natal no Presépio. R$ 29,90, pagamento no Pix, entrega no WhatsApp." />
+<meta name="description" content="Vídeo do Papai Noel chamando a criança pelo nome e Mensagem de Natal com Jesus com o nome da sua mãe. R$ 29,90, pagamento no Pix, entrega no WhatsApp." />
 <meta property="og:title" content="Recado do Papai Noel" />
 <meta property="og:description" content="O Papai Noel chama a criança pelo nome. Entrega no seu WhatsApp." />
 <meta property="og:image" content="media/topo.webp" />
@@ -242,6 +242,9 @@
   @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   @media (max-width:640px){.cta-row .btn{width:100%}}
+  html[data-page="jesus"] [data-only="santa"],html[data-page="noel"] [data-only="presepio"]{display:none!important}
+  html[data-page] .prod-grid,html[data-page] .ex-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+  html[data-page] .prod-picker,html[data-page] [data-only="both"],html[data-page] .price-row{display:none!important}
 </style>
 </head>
 <body>
@@ -255,10 +258,10 @@
     <div>
       <span class="pill">✦ Presente digital personalizado · feito com IA</span>
       <h1>O presente que faz quem você ama <em>chorar de emoção</em></h1>
-      <p class="sub">Você conta pra gente quem vai receber e o que quer dizer. A gente transforma isso num vídeo do Papai Noel chamando seu filho pelo nome, ou numa mensagem de Natal no presépio que emociona mãe, sogra, avó e quem mais mora no seu coração.</p>
+      <p class="sub">Você conta pra gente quem vai receber e o que quer dizer. A gente transforma isso num vídeo do Papai Noel chamando seu filho pelo nome, ou numa mensagem de Natal com Jesus que chama a sua mãe, sogra ou avó pelo nome.</p>
       <div class="price-row">
-        <button type="button" class="price-chip pick" data-product="santa">🎅 Vídeo do Papai Noel</button>
-        <button type="button" class="price-chip pick" data-product="presepio">⭐ Mensagem de Natal no Presépio</button>
+        <button type="button" class="price-chip pick" data-product="santa" data-only="santa">🎅 Vídeo do Papai Noel</button>
+        <button type="button" class="price-chip pick" data-product="presepio" data-only="presepio">✝️ Mensagem de Natal com Jesus</button>
       </div>
       <div class="cta-row">
         <a class="btn btn-red" href="#criar">Criar meu presente agora</a>
@@ -287,7 +290,7 @@
       <p>Dois jeitos de emocionar, os dois personalizados com nome e os detalhes que só você sabe. Toque em “Criar este” e monte o seu na hora, aqui embaixo.</p>
     </div>
     <div class="prod-grid">
-      <article class="prod featured">
+      <article class="prod featured" data-only="santa">
         <img src="media/card-papai-noel.webp" loading="lazy" decoding="async" alt="Ilustração do Papai Noel sorrindo e acenando para a câmera em sua oficina de brinquedos" />
         <div class="body">
           <span class="tag">O favorito das crianças</span>
@@ -305,15 +308,15 @@
         </div>
       </article>
 
-      <article class="prod">
-        <img src="media/card-presepio.jpg" loading="lazy" decoding="async" alt="Maria e José olhando o bebê Jesus na manjedoura, sob a luz dourada da estrela, no presépio" />
+      <article class="prod" data-only="presepio">
+        <img src="media/card-jesus.jpg" loading="lazy" decoding="async" alt="Jesus sorrindo ao pôr do sol à beira do lago, com o nome Maria escrito em dourado no céu" />
         <div class="body">
           <span class="tag green">Para quem você ama</span>
-          <h3>Mensagem de Natal no Presépio</h3>
-          <p>Um vídeo do presépio com narração calma e acolhedora: Maria, José e o bebê na manjedoura, a estrela brilhando no alto e o nome de quem você ama na mensagem. Para lembrar o verdadeiro sentido do Natal.</p>
+          <h3>Mensagem de Natal com Jesus</h3>
+          <p>Um vídeo de Natal com Jesus abençoando, narrado com o nome de quem você ama: o nome dela aparece escrito no céu, a narração fala com ela e o vídeo termina com “Feliz Natal” e o nome dela na estrela de Belém.</p>
           <ul>
             <li>Nome de quem recebe na narração e na tela</li>
-            <li>Cena do presépio com música natalina suave</li>
+            <li>Jesus abençoando, com música natalina suave</li>
             <li>Entrega no seu WhatsApp</li>
           </ul>
           <div class="foot">
@@ -349,11 +352,11 @@
     <div class="studio">
       <form class="panel" id="studioForm" novalidate>
         <h3>1 · Personalize</h3>
-        <p class="hint">Troque o produto quando quiser, a prévia e o preço acompanham.</p>
+        <p class="hint" data-only="both">Troque o produto quando quiser, a prévia e o preço acompanham.</p>
 
         <div class="prod-picker" role="group" aria-label="Escolha o produto">
-          <button type="button" data-product="santa" class="active">🎅 Vídeo do Papai Noel<small>R$ 29,90</small></button>
-          <button type="button" data-product="presepio">⭐ Mensagem no Presépio<small>R$ 29,90</small></button>
+          <button type="button" data-product="santa" data-only="santa" class="active">🎅 Vídeo do Papai Noel<small>R$ 29,90</small></button>
+          <button type="button" data-product="presepio" data-only="presepio">✝️ Mensagem com Jesus<small>R$ 29,90</small></button>
         </div>
 
         <div class="row2">
@@ -387,7 +390,7 @@
 
         <!-- Presépio fields, pede só nome de quem recebe, nome de quem envia e WhatsApp -->
         <div class="field-group" id="fields-presepio">
-          <p class="hint" style="margin:4px 0 2px">Para o presépio é só isso: o nome de quem recebe aqui em cima, o seu nome e o seu WhatsApp aqui embaixo. A mensagem de Natal é narrada com o nome dela, sobre a cena do presépio.</p>
+          <p class="hint" style="margin:4px 0 2px">Para a mensagem com Jesus é só isso: o nome de quem recebe aqui em cima, o seu nome e o seu WhatsApp aqui embaixo. A mensagem de Natal é narrada com o nome dela, com Jesus abençoando.</p>
         </div>
 
         <label class="f" for="whats">Seu WhatsApp para receber o presente *</label>
@@ -411,8 +414,8 @@
                   <button class="play-btn" type="button" data-play="santaVideoEl" aria-label="Assistir à prévia do vídeo do Papai Noel, com som"><span class="play-circle"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FFF3D6" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span><span class="play-label">Assistir à prévia</span></button>
                 </div>
                 <div class="video-box" id="presepioVideo" style="display:none">
-                  <video id="presepioVideoEl" src="media/presepio-previa.mp4" poster="media/presepio-capa.jpg" controls playsinline webkit-playsinline preload="metadata" aria-label="Prévia da Mensagem de Natal no Presépio"></video>
-                  <button class="play-btn" type="button" data-play="presepioVideoEl" aria-label="Assistir à prévia da Mensagem de Natal no Presépio, com som"><span class="play-circle"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FFF3D6" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span><span class="play-label">Assistir à prévia</span></button>
+                  <video id="presepioVideoEl" src="media/jesus-previa.mp4" poster="media/jesus-capa.jpg" controls playsinline webkit-playsinline preload="metadata" aria-label="Prévia da Mensagem de Natal com Jesus"></video>
+                  <button class="play-btn" type="button" data-play="presepioVideoEl" aria-label="Assistir à prévia da Mensagem de Natal com Jesus, com som"><span class="play-circle"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FFF3D6" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span><span class="play-label">Assistir à prévia</span></button>
                 </div>
                 <div class="wm" aria-hidden="true">PRÉVIA</div>
               </div>
@@ -476,15 +479,15 @@
       <p>Exemplos de mensagem no estilo que a nossa produção escreve, o seu é feito só para a sua pessoa, a partir do que você contar.</p>
     </div>
     <div class="ex-grid">
-      <div class="ex">
+      <div class="ex" data-only="santa">
         <span class="ex-tag">Exemplo · Vídeo do Papai Noel</span>
         <blockquote>“Ho, ho, ho! Olá, Miguel! Aqui é o Papai Noel, falando direto do Polo Norte. Eu soube que este ano você aprendeu a ler e ainda ajuda a sua irmãzinha… Isso me deixou muito orgulhoso!”</blockquote>
         <p>Nome, conquista do ano e cidade entram no roteiro, é isso que faz a criança acreditar que o vídeo é só dela.</p>
       </div>
-      <div class="ex">
-        <span class="ex-tag">Exemplo · Mensagem de Natal no Presépio</span>
-        <blockquote>“Sirlei, há mais de dois mil anos, numa noite em Belém, nasceu Jesus. Ele veio trazer paz, amor e esperança. E essa mesma luz quer estar na sua casa neste Natal. Feliz Natal, Sirlei. Que Deus abençoe você e toda a sua família.”</blockquote>
-        <p>Uma voz calma narra a mensagem com o nome de quem recebe, sobre a cena do presépio: Maria, José e o bebê na manjedoura, com música natalina suave ao fundo.</p>
+      <div class="ex" data-only="presepio">
+        <span class="ex-tag">Exemplo · Mensagem de Natal com Jesus</span>
+        <blockquote>“Maria… esta mensagem é para você. Há mais de dois mil anos, nasceu em Belém aquele que veio ensinar o amor. Neste Natal, Maria, que esse amor entre na sua casa. Feliz Natal, Maria.”</blockquote>
+        <p>Uma voz calma narra a mensagem com o nome de quem recebe, enquanto Jesus caminha, sorri e abençoa. O nome dela aparece escrito no céu e na estrela de Belém.</p>
       </div>
     </div>
   </div>
@@ -495,7 +498,7 @@
     <div class="sec-head"><h2>Perguntas frequentes</h2></div>
     <details>
       <summary>A prévia do site é o presente completo?</summary>
-      <p>Não, a prévia é de propósito curtinha: são 10 segundos do vídeo do Papai Noel falando, com a voz de verdade dele, e só o comecinho da mensagem, com o restante borrado. A Mensagem de Natal no Presépio também tem uma amostra em vídeo aqui no site, com a narração de exemplo. A mensagem completa e personalizada não fica exposta no site: ela é produzida depois da confirmação do pagamento e entregue no seu WhatsApp, no arquivo final.</p>
+      <p>Não, a prévia é de propósito curtinha: são 10 segundos do vídeo do Papai Noel falando, com a voz de verdade dele, e só o comecinho da mensagem, com o restante borrado. A Mensagem de Natal com Jesus também tem uma amostra em vídeo aqui no site, com o nome Maria. A mensagem completa e personalizada não fica exposta no site: ela é produzida depois da confirmação do pagamento e entregue no seu WhatsApp, no arquivo final.</p>
     </details>
     <details>
       <summary>Em quanto tempo meu presente fica pronto?</summary>
@@ -511,7 +514,7 @@
     </details>
     <details>
       <summary>Quais são as formas de pagamento?</summary>
-      <p>Pix, no valor único de R$ 29,90 em cada vídeo. Sem mensalidade, sem frete e sem taxa escondida. O passo a passo: você gera o presente aqui na página e o código Pix (QR code ou copia e cola) aparece na hora, na própria página. Você paga no app do seu banco, confirma o pedido pelo WhatsApp, e, com o pagamento confirmado, o arquivo final chega no seu WhatsApp em até 24h.</p>
+      <p>Pix, no valor único de R$ 29,90 em cada vídeo. Sem mensalidade, sem frete e sem taxa escondida. O passo a passo: você gera o presente aqui na página e o código Pix (QR code ou copia e cola) aparece na hora, na própria página. Você paga no app do seu banco, confirma o pedido pelo WhatsApp, e, com o pagamento confirmado, o arquivo final chega no seu WhatsApp.</p>
     </details>
     <details>
       <summary>E se eu errar um nome ou quiser ajustar a mensagem?</summary>
@@ -533,7 +536,7 @@
   "use strict";
   var PRODUCTS = {
     santa:    { name: 'Vídeo do Papai Noel', price: 'R$ 29,90', priceNum: 29.90 },
-    presepio: { name: 'Mensagem de Natal no Presépio', price: 'R$ 29,90', priceNum: 29.90 }
+    presepio: { name: 'Mensagem de Natal com Jesus', price: 'R$ 29,90', priceNum: 29.90 }
   };
   var current = 'santa';
 
@@ -550,8 +553,8 @@
     return '“Ho, ho, ho! Olá, ' + nome + '! Aqui é o Papai Noel, falando direto do Polo Norte…”';
   }
   function presepioExcerpt(){
-    var nome = recipient.value.trim() || 'Sirlei';
-    return '“' + nome + ', há mais de dois mil anos, numa noite em Belém, nasceu Jesus. Ele veio trazer paz, amor e esperança…”';
+    var nome = recipient.value.trim() || 'Maria';
+    return '“' + nome + '… esta mensagem é para você. Há mais de dois mil anos, nasceu em Belém aquele que veio ensinar o amor…”';
   }
 
   function updatePreview(){
@@ -577,19 +580,19 @@
       $('previewVideo').style.display = 'block';
       $('presepioVideo').style.display = 'none';
       $('sampleChipText').textContent = '🎬 PRÉVIA DO VÍDEO · 10 SEGUNDOS';
-      $('speakHint').textContent = 'Toque no play e a prévia toca aqui mesmo, com som: é o vídeo animado do Papai Noel falando, e ele mesmo avisa que é só uma prévia. A mensagem completa, com o nome e todos os detalhes do seu presente, é produzida depois do pagamento e entregue no seu WhatsApp em até 24h.';
+      $('speakHint').textContent = 'Toque no play e a prévia toca aqui mesmo, com som: é o vídeo animado do Papai Noel falando, e ele mesmo avisa que é só uma prévia. A mensagem completa, com o nome e todos os detalhes do seu presente, é produzida depois do pagamento e entregue no seu WhatsApp.';
     } else {
       $('recipientLabel').textContent = 'Nome de quem recebe *';
       $('senderLabel').textContent = 'Seu nome (quem envia) *';
-      recipient.placeholder = 'Ex.: Sirlei';
-      $('previewTop').textContent = '⭐ Mensagem de Natal no Presépio';
-      $('captionWho').textContent = 'Presépio · para ' + (nome || 'Sirlei');
+      recipient.placeholder = 'Ex.: Maria';
+      $('previewTop').textContent = '✝️ Mensagem de Natal com Jesus';
+      $('captionWho').textContent = 'Mensagem com Jesus · para ' + (nome || 'Maria');
       $('captionText').textContent = presepioExcerpt();
-      $('captionLocked').textContent = 'e a narração continua: essa mesma luz quer estar na casa dela neste Natal, até o Feliz Natal com a bênção para toda a família.';
+      $('captionLocked').textContent = 'e a narração continua com a bênção de Natal para ela e toda a família, até o Feliz Natal com o nome dela na estrela.';
       $('previewVideo').style.display = 'none';
       $('presepioVideo').style.display = 'block';
-      $('sampleChipText').textContent = '🎬 PRÉVIA DO VÍDEO · 20 SEGUNDOS';
-      $('speakHint').textContent = 'Toque no play e a prévia toca aqui mesmo, com som: a cena do presépio em movimento, com a narração calma e a música natalina suave. É uma amostra com o nome Sirlei. No seu presente, a mensagem é narrada com o nome de quem você ama, produzida depois do pagamento e entregue no seu WhatsApp em até 24h.';
+      $('sampleChipText').textContent = '🎬 PRÉVIA DO VÍDEO · 28 SEGUNDOS';
+      $('speakHint').textContent = 'Toque no play e a prévia toca aqui mesmo, com som: Jesus caminhando e abençoando, com a narração calma e a música natalina suave. É uma amostra com o nome Maria. No seu presente, a mensagem é narrada com o nome de quem você ama, produzida depois do pagamento e entregue no seu WhatsApp.';
     }
   }
 
@@ -731,7 +734,7 @@
       msg = 'Para o vídeo do Papai Noel, preencha: nome da criança, idade, o que ela fez de bom e o seu WhatsApp.';
     } else {
       ok = recipient.value.trim() && sender.value.trim() && val('whats');
-      msg = 'Para a Mensagem no Presépio, preencha: nome de quem recebe, o seu nome e o seu WhatsApp.';
+      msg = 'Para a Mensagem com Jesus, preencha: nome de quem recebe, o seu nome e o seu WhatsApp.';
     }
     if (!ok){
       $('errorMsg').textContent = msg;
@@ -746,7 +749,7 @@
     steps.forEach(function(s){ s.className = 'pstep'; });
     var labels = {
       santa: ['Escrevendo o roteiro do Papai Noel…','Montando o vídeo personalizado…','Preparando a entrega…'],
-      presepio: ['Escrevendo a mensagem do presépio…','Montando o vídeo personalizado…','Preparando a entrega…']
+      presepio: ['Escrevendo a mensagem de Natal…','Montando o vídeo personalizado…','Preparando a entrega…']
     }[current];
     steps.forEach(function(s, i){ s.textContent = labels[i]; });
     var i = 0;
@@ -811,7 +814,10 @@
     copyText($('pixCode').textContent, this, 'Copiar código Pix');
   });
 
-  updatePreview();
+  var PAGE = document.documentElement.getAttribute('data-page');
+  if (PAGE === 'jesus') setProduct('presepio', false);
+  else if (PAGE === 'noel') setProduct('santa', false);
+  else updatePreview();
 })();
 </script>
 </body>
