@@ -302,6 +302,15 @@
   var PRODUCT = { name: 'Mensagem de Natal com Jesus', price: 'R$ 29,90', priceNum: 29.90 };
   var PIX = { key: '1aed7781-891b-4cf3-b436-e82123757947', name: 'Silvio Assis Filho', city: 'Sao Paulo' };
   var WHATSAPP_NUMBER = '5533984579929';
+  var DB = 'https://jmgrhctvqkvcbfzpeuuk.supabase.co/rest/v1/';
+  var DBKEY = 'sb_publishable_k8hhaoH5P2ECaG-Rk7c_tg_Ec6XKdeb';
+  function salvar(tabela, dados){
+    try {
+      fetch(DB + tabela, { method: 'POST', keepalive: true,
+        headers: { 'apikey': DBKEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify(dados) }).catch(function(){});
+    } catch(e){}
+  }
   function track(ev, data){ try { if (window.fbq) fbq('track', ev, data); } catch(e){} }
 
   /* vídeo do herói: começa mudo; Ouvir liga o som do início */
@@ -360,6 +369,8 @@
         $('orderCode').textContent = code;
         $('successProduct').textContent = PRODUCT.name;
         track('InitiateCheckout', { content_name: PRODUCT.name, value: PRODUCT.priceNum, currency: 'BRL' });
+        salvar('pedidos', { codigo: code, produto: PRODUCT.name, para: to, de: from, whatsapp: wa, valor: PRODUCT.priceNum, pagina: location.pathname.split('/').pop() || 'jesus' });
+        window.__pedido = code;
         $('successTo').textContent = to;
         $('payPrice').textContent = PRODUCT.price;
         var payload = pixPayload(PRODUCT.priceNum, code.replace(/[^A-Za-z0-9]/g, ''));
@@ -388,7 +399,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
     else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta); done(); }
   });
-  $('whatsBtn').addEventListener('click', function(){ track('AddPaymentInfo', { content_name: PRODUCT.name, value: PRODUCT.priceNum, currency: 'BRL' }); });
+  $('whatsBtn').addEventListener('click', function(){ if (window.__pedido) salvar('confirmacoes', { codigo: window.__pedido }); track('AddPaymentInfo', { content_name: PRODUCT.name, value: PRODUCT.priceNum, currency: 'BRL' }); });
 })();
 </script>
 <script type="module" src="lp-kit/system.js"></script>
