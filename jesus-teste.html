@@ -68,11 +68,6 @@
   .btn-green{background:var(--green);color:#FFF6E8}
   .hero-media{position:relative}
   .hero-media img.main{border-radius:26px;box-shadow:var(--shadow);aspect-ratio:4/3.1;object-fit:cover;width:100%}
-
-  .hero-media video.main{border-radius:26px;box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;object-position:center 30%;width:100%;display:block;background:#1b1410}
-  .som-btn{position:absolute;top:14px;right:14px;border:0;border-radius:999px;padding:10px 16px;font:700 15px/1 inherit;font-family:inherit;background:rgba(20,14,10,.72);color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
-  .som-btn.on{background:var(--red)}
-  @media (max-width:900px){.hero-grid .hero-media{order:-1}.hero-media video.main{aspect-ratio:auto;height:58vh;max-height:520px}.hero{padding-top:16px}.hero-grid{gap:18px}.hero .float-card{padding:9px 12px}.hero .float-card b{font-size:13.5px}.hero .float-card span{font-size:12.5px}}
   .float-card{position:absolute;left:14px;bottom:14px;right:14px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:13px 16px;display:flex;gap:12px;align-items:center}
   .float-card .ic{font-size:26px;line-height:1}
   .float-card b{display:block;font-size:15px}
@@ -250,6 +245,22 @@
   html[data-page="jesus"] [data-only="santa"],html[data-page="noel"] [data-only="presepio"]{display:none!important}
   html[data-page] .prod-grid,html[data-page] .ex-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
   html[data-page] .prod-picker,html[data-page] [data-only="both"],html[data-page] .price-row{display:none!important}
+
+  /* hero com vídeo (página do Jesus) */
+  .countbar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,3.4vw,14.5px)}
+  .hero-media video.main{border-radius:26px;box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;object-position:center 30%;width:100%;display:block;background:#1b1410}
+  .hero-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;border-radius:0 0 26px 26px;background:linear-gradient(to top,rgba(12,8,5,.86),rgba(12,8,5,0));pointer-events:none}
+  .som-btn{position:absolute;top:14px;right:14px;z-index:2;border:0;border-radius:999px;padding:9px 14px;font:700 14px/1 inherit;font-family:inherit;background:rgba(20,14,10,.62);color:#fff;cursor:pointer;backdrop-filter:blur(6px);transition:transform .15s,background .2s}
+  .som-btn:active{transform:scale(.95)}
+  .som-btn.on{background:var(--red)}
+  .vid-foot{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .vid-foot .feito{align-self:flex-start;color:#FFE7A8;font-weight:700;font-size:14px;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .vid-foot .vid-cta{width:100%;justify-content:center;text-align:center;font-size:17px;padding:16px 20px;box-shadow:0 10px 26px rgba(193,39,45,.45)}
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+  .sticky-cta.show{transform:none}
+  .sticky-cta .btn{width:100%;justify-content:center;font-size:16.5px;padding:15px}
+  @media (min-width:861px){.sticky-cta{display:none}}
+  @media (max-width:860px){.hero-grid .hero-media{order:-1}.hero-media video.main{aspect-ratio:auto;height:62vh;max-height:560px}.hero{padding-top:14px}.hero-grid{gap:20px}.hero h1{font-size:clamp(30px,8.4vw,40px)}.hero p.sub{font-size:16.5px}}
 </style>
 <meta name="robots" content="noindex" />
 <script>window.fbq=function(){};</script>
@@ -257,23 +268,22 @@
 <body>
 
 <div class="countbar" role="status">
-  ✝️ Mensagem de Natal com o nome dela <span class="dot">·</span> Entrega no seu WhatsApp
+  ✝️ Com o nome dela <span class="dot">·</span> Entrega no WhatsApp
 </div>
 
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill">✦ Presente de Natal para a sua mãe, sogra ou avó</span>
+      <span class="pill">✦ Presente de Natal para mãe, sogra ou avó</span>
       <h1>Neste Natal, ela vai ouvir <em>o próprio nome</em> numa mensagem com Jesus</h1>
-      <p class="sub">Você digita o nome dela. Ela recebe um vídeo de Natal com Jesus abençoando, o nome dela escrito no céu e uma mensagem narrada só para ela. Um presente mais barato que um panetone, que ela nunca vai esquecer.</p>
+      <p class="sub">Você digita o nome. Ela recebe no WhatsApp um vídeo com Jesus abençoando, o nome dela escrito no céu e uma mensagem narrada só para ela. Mais barato que um panetone, e ela nunca vai esquecer.</p>
       <div class="price-row">
         <button type="button" class="price-chip pick" data-product="santa" data-only="santa">🎅 Vídeo do Papai Noel</button>
         <button type="button" class="price-chip pick" data-product="presepio" data-only="presepio">✝️ Mensagem de Natal com Jesus</button>
       </div>
       <div class="cta-row">
         <a class="btn btn-red" href="#criar">Criar o vídeo dela agora</a>
-        <a class="btn btn-ghost" href="#criar">Ver a prévia</a>
-      </div>
+              </div>
       <div class="trust">
         <span>Pagamento no Pix</span>
         <span>Entrega no seu WhatsApp</span>
@@ -281,15 +291,19 @@
       </div>
     </div>
     <div class="hero-media">
-      <video class="main hero-vid" id="heroVid" src="media/jesus-previa.mp4" poster="media/jesus-capa.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="Prévia da Mensagem de Natal com Jesus para Maria"></video>
-      <button type="button" class="som-btn" id="somBtn" aria-label="Ouvir a prévia com som">🔊 Toque para ouvir</button>
-      <div class="float-card">
-        <div class="ic">✨</div>
-        <div><b>Exemplo com o nome Maria</b><span>No seu, o nome dela aparece no céu e é dito na mensagem.</span></div>
+      <video class="main hero-vid" id="heroVid" src="media/jesus-previa.mp4" poster="media/jesus-capa.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="Exemplo da Mensagem de Natal com Jesus, feita para Maria"></video>
+      <button type="button" class="som-btn" id="somBtn" aria-label="Ouvir o exemplo com som">🔊 Ouvir</button>
+      <div class="vid-foot">
+        <span class="feito">✨ Feito para a Maria</span>
+        <a class="btn btn-red vid-cta" href="#criar">Quero um com o nome dela</a>
       </div>
     </div>
   </div>
 </header>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="btn btn-red" href="#criar">Criar o vídeo dela · R$ 29,90</a>
+</div>
 
 <section id="produtos">
   <div class="wrap">
@@ -829,12 +843,15 @@
   });
   $('whatsBtn').addEventListener('click', function(){ try { fbq('track','AddPaymentInfo',{content_name:PRODUCTS[current].name,value:PRODUCTS[current].priceNum,currency:'BRL'}); } catch(e){} });
   (function(){
-    var v=$('heroVid'), b=$('somBtn'), sent=false; if(!v||!b) return;
-    b.addEventListener('click', function(){
-      if (v.muted) { v.muted=false; v.currentTime=0; v.play(); b.textContent='🔇 Tirar o som'; b.classList.add('on');
+    var v=$('heroVid'), b=$('somBtn'), sent=false;
+    if(v&&b) b.addEventListener('click', function(){
+      if (v.muted) { v.muted=false; v.currentTime=0; v.play(); b.textContent='🔇 Sem som'; b.classList.add('on');
         if(!sent){ sent=true; try{ fbq('track','ViewContent',{content_name:'Mensagem de Natal com Jesus'}); }catch(e){} } }
-      else { v.muted=true; b.textContent='🔊 Toque para ouvir'; b.classList.remove('on'); }
+      else { v.muted=true; b.textContent='🔊 Ouvir'; b.classList.remove('on'); }
     });
+    var bar=$('stickyCta'), hero=document.querySelector('.hero'), criar=$('criar');
+    function upd(){ if(!bar) return; var past=hero.getBoundingClientRect().bottom<0; var r=criar?criar.getBoundingClientRect():null; var inForm=r&&r.top<innerHeight&&r.bottom>0; bar.classList.toggle('show',past&&!inForm); }
+    addEventListener('scroll',upd,{passive:true}); upd();
   })();
   var PAGE = document.documentElement.getAttribute('data-page');
   if (PAGE === 'jesus') setProduct('presepio', false);
