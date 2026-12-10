@@ -171,7 +171,7 @@ fbq('init','3939229412883020');fbq('track','PageView');
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-7">
-          <p class="hero-notice">Pix aqui na página · entrega no WhatsApp</p>
+          <p class="hero-notice">Pix aqui na página · vídeo pronto em 30 minutos no seu WhatsApp</p>
           <h1 id="hero-h">Mensagem de Natal com Jesus em nome de quem você ama</h1>
           <p class="t-lead">O nome aparece escrito no céu e é dito na narração. Mais barato que um panetone: <span class="preco">R$ 29,90</span> no Pix.</p>
           <div class="btn-row">
@@ -235,7 +235,7 @@ fbq('init','3939229412883020');fbq('track','PageView');
             <input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex.: (11) 98765-4321"></div>
           <button class="btn btn--primary" id="generateBtn" type="button">Criar o meu vídeo</button>
           <p class="err" id="errorMsg" role="status"></p>
-          <p class="t-small muted pedido-nota">O código Pix de R$ 29,90 aparece aqui mesmo, logo abaixo.</p>
+          <p class="t-small muted pedido-nota">O código Pix de R$ 29,90 aparece aqui mesmo, logo abaixo. Depois do Pix, o vídeo fica pronto em 30 minutos.</p>
           <div id="progressBox" aria-live="polite">
             <div class="pstep">Registrando o seu pedido…</div>
             <div class="pstep">Gerando o seu Pix…</div>
@@ -250,7 +250,7 @@ fbq('init','3939229412883020');fbq('track','PageView');
             <ol class="passos">
               <li>Pague no app do seu banco, pelo QR code ou pelo código copiado.</li>
               <li>Toque em "Receber meu vídeo": o WhatsApp abre com o seu pedido escrito.</li>
-              <li>Confirmado o Pix, o vídeo chega no seu WhatsApp, pronto para enviar.</li>
+              <li>Confirmado o Pix, o vídeo chega no seu WhatsApp em até 30 minutos, pronto para enviar.</li>
             </ol>
             <a class="btn btn--primary btn--whats" id="whatsBtn" href="#" target="_blank" rel="noopener">Receber meu vídeo</a>
           </div>
@@ -259,7 +259,7 @@ fbq('init','3939229412883020');fbq('track','PageView');
           <img src="media/lp/vila.jpg" alt="Jesus caminhando pela vila entre famílias" loading="lazy">
           <ul class="rows rows--resumo">
             <li><span class="muted">Para</span><span id="sumTo">quem você ama</span></li>
-            <li><span class="muted">Entrega</span><span>No seu WhatsApp</span></li>
+            <li><span class="muted">Entrega</span><span>Em 30 minutos, no WhatsApp</span></li>
             <li><span class="muted">Pagamento</span><span>Pix</span></li>
             <li><span>Total</span><span>R$ 29,90</span></li>
           </ul>
@@ -274,7 +274,7 @@ fbq('init','3939229412883020');fbq('track','PageView');
       <div class="faq">
         <div class="faq__item"><h3>Posso fazer para o meu pai ou o meu avô?</h3><p>Pode. O vídeo é feito com o nome que você escrever, para mãe, pai, avó, avô ou sogra.</p></div>
         <div class="faq__item"><h3>Quem fala no vídeo?</h3><p>Um narrador conta a mensagem de Natal e diz o nome. Jesus aparece abençoando a vila.</p></div>
-        <div class="faq__item"><h3>Como eu recebo?</h3><p>No seu WhatsApp, como arquivo de vídeo. Dá para encaminhar direto para a pessoa.</p></div>
+        <div class="faq__item"><h3>Como eu recebo?</h3><p>No seu WhatsApp, como arquivo de vídeo, pronto em 30 minutos depois do Pix. Dá para encaminhar direto para a pessoa.</p></div>
         <div class="faq__item"><h3>Como eu pago?</h3><p>No Pix, aqui na página, pelo QR code ou pelo código copia e cola. Depois é só tocar em "Receber meu vídeo".</p></div>
       </div>
     </div>
@@ -286,7 +286,7 @@ fbq('init','3939229412883020');fbq('track','PageView');
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">O nome de quem você ama no céu deste Natal</h2>
-        <p>R$ 29,90 no Pix. O vídeo chega no seu WhatsApp.</p>
+        <p>R$ 29,90 no Pix. O vídeo fica pronto em 30 minutos e chega no seu WhatsApp.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#criar">Criar o meu vídeo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -363,6 +363,18 @@ fbq('init','3939229412883020');fbq('track','PageView');
     return payload + crc16ccitt(payload);
   }
 
+  // WhatsApp celular do Brasil: DDD (11 a 99, sem zero) + 9 + 8 dígitos. Recusa números repetidos (22222222222, 313131...).
+  function whatsValido(v){
+    var d = String(v).replace(/\D/g, '');
+    if ((d.length === 12 || d.length === 13) && d.indexOf('55') === 0) d = d.slice(2);
+    if (d.length !== 11) return '';
+    if (!/^[1-9][1-9]9\d{8}$/.test(d)) return '';
+    var resto = d.slice(3);
+    var distintos = {}; for (var k = 0; k < resto.length; k++) distintos[resto[k]] = 1;
+    if (Object.keys(distintos).length < 3) return '';
+    return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+  }
+
   $('generateBtn').addEventListener('click', function(){
     var to = $('recipient').value.trim(), from = $('sender').value.trim(), wa = $('whats').value.trim();
     var falta = [];
@@ -372,6 +384,12 @@ fbq('init','3939229412883020');fbq('track','PageView');
     if (falta.length){
       $('errorMsg').textContent = 'Falta preencher ' + falta.join(', ').replace(/, ([^,]*)$/, ' e $1') + '.';
       ($(!to ? 'recipient' : !from ? 'sender' : 'whats')).focus();
+      return;
+    }
+    wa = whatsValido(wa);
+    if (!wa){
+      $('errorMsg').textContent = 'Confira o seu WhatsApp: escreva com o DDD e o 9 na frente, por exemplo (11) 98765-4321. É por ele que o vídeo chega.';
+      $('whats').focus();
       return;
     }
     $('errorMsg').textContent = '';
