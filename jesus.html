@@ -103,6 +103,8 @@ fbq('init','3939229412883020');fbq('track','PageView');
   .pix-code { font: 13px/1.5 ui-monospace, Menlo, monospace; word-break: break-all; padding: 12px; border-radius: var(--r-md); background: var(--bg); margin-bottom: var(--s-4); max-height: 96px; overflow: auto; }
   .passos { margin: var(--s-6) 0 var(--s-5); padding-left: 1.2em; }
   .passos li { margin-bottom: 8px; }
+  .pix-nome { margin: var(--s-4) 0 0; padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in oklab, #1f8f4e 12%, var(--bg)); border: 1px solid color-mix(in oklab, #1f8f4e 35%, var(--bg)); font-size: 15px; line-height: 1.5; }
+  @media (max-width: 639px) { .pix-code { padding-right: 76px; } }
   .btn--whats { background: #1f8f4e !important; color: #fff !important; border-color: #1f8f4e !important; }
   @media (max-width: 639px) and (max-height: 720px) { .hero .hero-visual.vid-box { height: 44svh; } .hero .hero-copy h1 { font-size: 27px; } #criar .section-head { margin-bottom: var(--s-5); } .pedido .field { margin-bottom: var(--s-4); } }
   .wpp-float { position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 45; width: 58px; height: 58px; border-radius: 50%;
@@ -241,6 +243,7 @@ fbq('init','3939229412883020');fbq('track','PageView');
           <div id="successBox">
             <h3>Pedido <span class="order-code" id="orderCode">NATAL-0000</span> para <span id="successTo"></span></h3>
             <p class="t-small muted"><span id="successProduct">Mensagem de Natal com Jesus</span> · <span id="payPrice">R$ 29,90</span></p>
+            <p class="pix-nome">No app do banco, o Pix aparece em nome de <b>Silvio Francisco de Assis Filho</b>, o criador dos vídeos.</p>
             <div class="qr-wrap" id="qrWrap"><div id="qrBox" role="img" aria-label="QR code para pagar no Pix"></div></div>
             <div class="pix-code" id="pixCode"></div>
             <button class="btn btn--secondary" id="copyPixBtn" type="button">Copiar código Pix</button>
